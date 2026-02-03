@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  overflow: hidden;
+  padding-top: 80px;
+}
+
+h1 {
+  color: #b30059;
+  font-size: 32px;
+}
+
+.buttons {
+  margin-top: 40px;
+}
+
+button {
+  font-size: 22px;
+  padding: 12px 32px;
+  margin: 15px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff3366;
+  color: white;
+}
+
+#no {
+  background: #444;
+  color: white;
+  position: relative;
+}
+
+/* HEART ANIMATION */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 24px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+
+.proposal {
+  font-size: 22px;
+  color: #800040;
+  line-height: 1.7;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Sonali, will you be my Valentine? 🥺💖</h1>
+
+<div class="buttons">
+  <button id="yes">YES 💕</button>
+  <button id="no">NO 😜</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+/* NO button逃跑 */
+function moveNo() {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+/* HEARTS CREATE */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+setInterval(createHeart, 400);
+
+/* YES CLICK */
+yesBtn.addEventListener("click", () => {
+  document.body.innerHTML = `
+    <h1>💖 Sonali 💖</h1>
+    <div class="proposal">
+      <p>You are my favorite person 🥺💞</p>
+      <p>My dudu, my bubu, my happiness 🐻💖</p>
+      <p>Your smile makes my heart melt 🫶✨</p>
+      <p>I want to hold your hand forever 🤍</p>
+      <p>Every today, tomorrow and always 💍</p>
+      <p><b>Will you be mine forever? ❤️🥰</b></p>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
